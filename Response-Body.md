@@ -1,12 +1,12 @@
 # Response Body 
  Stubbing simple response body is explained here. This page explains stubbing of
- - Array Filed
- - Nested Array Filed
- - Array Object
- - Array Object with nested array
+ - [Array Field](#array-field)
+ - [Nested Array Filed] (#nested-array-field)
+ - [Array Object] (#array-object)
+ - [Array Object with nested array](#array-object-with-nested-array-field)
 
 
-## Array Filed
+## Array Field
 In the below example response body has a field that is of type array
 
 Important: mention just a single value of array in the config. 
@@ -101,3 +101,6 @@ response:
     name: "soap"
     id: 10
   }'
+```
+
+#Array Object with nested array
