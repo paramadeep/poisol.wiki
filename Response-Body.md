@@ -15,7 +15,7 @@ request:
   url: gross
 response:
   body: '{
-  "cost":[10]
+  "costs":[10]
   }'
 ```
 ```ruby
@@ -24,15 +24,18 @@ GrossCost.new.has_cost.build
 #=> builds localhost:3030/cost/gross which returns 
 #{"cost":[10]}
 ```
-**Note:** In above example, both the statements results the same response. By default, array fields assigns values as mentioned in config. And the first modifier "has_[field_name]" does the same. 
+**Note:** In above example, both the statements results the same response. By default, array fields assigns values as mentioned in config. And the first modifier "has_[singular_of_field_name]" does the same. 
 
-Multiple values can be added like by calling "has_[field_name]" consecutively, or passing an array of values to "has_[field_name]" method
+Using "has_[field_name]" method which takes array directly as parameter
+```ruby
+GrossCost.new.has_costs([30,20]).build 
+#=> which returns {"cost":[30,20]}
+```
+Using "has_[singular_of_field_name]" consecutively add multiple values to array.
 ```ruby
 GrossCost.new.has_cost.has_cost(20).build 
 #=> which returns {"cost":[10,20]}
 GrossCost.new.has_cost(30).has_cost(20).build 
-#=> which returns {"cost":[30,20]}
-GrossCost.new.has_cost([30,20]).build 
 #=> which returns {"cost":[30,20]}
 ```
 
@@ -46,7 +49,7 @@ request:
   url: gross
 response:
   body: '{
-  "cost":[{"article":"soap","value":1}]}'
+  "costs":[{"article":"soap","value":1}]}'
 ```
 ```ruby
 GrossCost.new.build 
@@ -54,29 +57,30 @@ GrossCost.new.has_cost.build
 #=> builds localhost:3030/cost/gross which returns 
 #{"cost":[{"article":"soap","value":1}]}
 ```
-**Note: **In above example, both the statements results the same response. By default, array fields assigns values as mentioned in config. And the first modifier "has_[field_name]" does the same. 
+**Note:** In above example, both the statements results the same response. By default, array fields assigns values as mentioned in config. And the first modifier "has_[singular_of_field_name]" does the same. 
 
-Multiple values to the array can be added by calling the "has_[field_name]" method consecutively. 
+Using "has_[filed_name]" method which takes array hash-map as parameter, to modify all or partial list of nested fields.
+```ruby
+GrossCost.new.has_costs([{:value=>"10"},{:article=>"shampoo",:value=>4}].build 
+#=> which returns 
+#{"cost":[
+# {"article":"soap","value":10},
+# {"article":"shampoo","value":4}
+#]}
+```
+
+Using "has_[singular_of_field_name]" method consecutively add multiple values to field.
 ```ruby
 GrossCost.new.
   has_cost(:value=>"10").
-  has_cost(:article=>"shampoo",:value=>4).build 
+  has_cost({:article=>"shampoo",:value=>4}).build 
 #=> which returns 
 #{"cost":[
 # {"article":"soap","value":10},
 # {"article":"shampoo","value":4}
 #]}
 ```
-"has_[filed_name]" method can also take array hash-map as parameter, all or partial list of fields can be modified.
-```ruby
-GrossCost.new.has_cost([{:value=>"10"},{:article=>"shampoo",:value=>4}].build 
-#=> which returns 
-#{"cost":[
-# {"article":"soap","value":10},
-# {"article":"shampoo","value":4}
-#]}
-```
-"with_[nested_field]" method can assign value to the nested fields dierctly
+Using "with_[nested_field]" method assign value to the nested fields dierctly
 ```ruby
 GrossCost.new.
   has_cost.with_value("10").
@@ -97,9 +101,39 @@ request:
 response:
   array_type: row
   body: '{
-    name: "soap"
-    id: 10
+    "name": "soap"
+    "id": 10
   }'
 ```
+```ruby
+Products.new.build
+Products.new.has_product.build
+#=> return '[{"name":"soap","id":10}]'
+```
+**Note:** In above example, both the statements results the same response. By default, response assigns values as mentioned in config. And the first modifier "has_[singular_of_object]" does the same. 
 
-#Array Object with nested array
+Using "has_[object_name]" method which takes array hash-map as parameter, to modify all or partial list of objects.
+```ruby
+Products.new.has_products([{:name=>"tooth_paste"},{:name=>"pencil",:id=>2}]).build
+#=> return '[{"name":"tooth_paste","id":10},
+#            {"name":"pencil","id":2}]'
+```
+Using "has_[singular_of_object]" consecutively we can add multiple value, with partial and full assignment of list of fields.
+```ruby
+Products.new.
+  has_product(:name=>"tooth_paste").
+  has_product({:name=>"pencil",:id=>2}).build
+#=> return '[{"name":"tooth_paste","id":10},
+#            {"name":"pencil","id":2}]'
+```
+Using "with_[filed_name]" modify value of field of array object 
+```ruby
+Products.new.
+  has_product.with_name("tooth_paste").
+  has_product.with_name("pencil").with_id(2).build
+#=> return '[{"name":"tooth_paste","id":10},
+#            {"name":"pencil","id":2}]'
+```
+
+## Array Object with nested array
+To be documented ...
