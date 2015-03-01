@@ -1,5 +1,5 @@
 # Response Body 
- Stubbing simple response body is explained here. This page explains stubbing of
+ Stubbing simple response body is explained [here](https://github.com/paramadeep/poisol/blob/master/README.md#response-body). This page explains stubbing of
  - [Array Field](#array-field)
  - [Nested Array Filed] (#nested-array-field)
  - [Array Object] (#array-object)
@@ -29,14 +29,14 @@ GrossCost.new.has_cost.build
 Using "has_[field_name]" method which takes array directly as parameter
 ```ruby
 GrossCost.new.has_costs([30,20]).build 
-#=> which returns {"cost":[30,20]}
+#=> which returns {"costs":[30,20]}
 ```
 Using "has_[singular_of_field_name]" consecutively add multiple values to array.
 ```ruby
 GrossCost.new.has_cost.has_cost(20).build 
-#=> which returns {"cost":[10,20]}
+#=> which returns {"costs":[10,20]}
 GrossCost.new.has_cost(30).has_cost(20).build 
-#=> which returns {"cost":[30,20]}
+#=> which returns {"costs":[30,20]}
 ```
 
 ## Nested Array Field
@@ -55,7 +55,7 @@ response:
 GrossCost.new.build 
 GrossCost.new.has_cost.build 
 #=> builds localhost:3030/cost/gross which returns 
-#{"cost":[{"article":"soap","value":1}]}
+#{"costs":[{"article":"soap","value":1}]}
 ```
 **Note:** In above example, both the statements results the same response. By default, array fields assigns values as mentioned in config. And the first modifier "has_[singular_of_field_name]" does the same. 
 
@@ -64,7 +64,7 @@ Using "has_[filed_name]" method which takes array hash-map as parameter, to modi
 GrossCost.new.
   has_costs([{:value=>"10"},{:article=>"shampoo",:value=>4}].build 
 #=> which returns 
-#{"cost":[
+#{"costs":[
 # {"article":"soap","value":10},
 # {"article":"shampoo","value":4}
 #]}
@@ -76,7 +76,7 @@ GrossCost.new.
   has_cost(:value=>"10").
   has_cost({:article=>"shampoo",:value=>4}).build 
 #=> which returns 
-#{"cost":[
+#{"costs":[
 # {"article":"soap","value":10},
 # {"article":"shampoo","value":4}
 #]}
@@ -87,7 +87,7 @@ GrossCost.new.
   has_cost.with_value("10").
   has_cost.with_article("shampoo").with_value=(4).build 
 #=> which returns 
-#{"cost":[
+#{"costs":[
 # {"article":"soap","value":10},
 # {"article":"shampoo","value":4}
 #]}
