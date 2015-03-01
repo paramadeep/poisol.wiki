@@ -61,7 +61,8 @@ GrossCost.new.has_cost.build
 
 Using "has_[filed_name]" method which takes array hash-map as parameter, to modify all or partial list of nested fields.
 ```ruby
-GrossCost.new.has_costs([{:value=>"10"},{:article=>"shampoo",:value=>4}].build 
+GrossCost.new.
+  has_costs([{:value=>"10"},{:article=>"shampoo",:value=>4}].build 
 #=> which returns 
 #{"cost":[
 # {"article":"soap","value":10},
@@ -114,7 +115,8 @@ Products.new.has_product.build
 
 Using "has_[object_name]" method which takes array hash-map as parameter, to modify all or partial list of objects.
 ```ruby
-Products.new.has_products([{:name=>"tooth_paste"},{:name=>"pencil",:id=>2}]).build
+Products.new.
+  has_products([{:name=>"tooth_paste"},{:name=>"pencil",:id=>2}]).build
 #=> return '[{"name":"tooth_paste","id":10},
 #            {"name":"pencil","id":2}]'
 ```
